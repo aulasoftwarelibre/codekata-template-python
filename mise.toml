@@ -8,7 +8,7 @@ run = ["uv sync", "lefthook install"]
 
 [tasks.test]
 description = "Run the tests in watch mode"
-run = "uv run ptw ."
+run = "uv run ptw . --now --clear"
 raw = true
 
 [tasks."test:ci"]
