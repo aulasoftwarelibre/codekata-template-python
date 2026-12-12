@@ -6,52 +6,35 @@ You can use this repository as a template or open it directly by clicking here:
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/aulasoftwarelibre/codekata-template-python)
 
-Codespaces installs all dependencies automatically. If you prefer to work locally, follow these steps.
+Codespaces installs all dependencies automatically. If you prefer to install locally, follow these steps.
 
-## Step 1. Use this repository as a template
+## Local installation
 
-Press the button "Use this template" and create a new repository on your space. Then clone it locally.
+You need [mise](https://mise.jdx.dev/), which installs the [uv](https://docs.astral.sh/uv/) and Lefthook versions pinned in `mise.toml`. uv then downloads the right Python version. [Install mise and activate it in your shell](https://mise.jdx.dev/getting-started.html), then run in the project folder:
 
-## Step 2. Install uv
+    mise trust
+    mise install
+    mise run setup
 
-This template uses the [uv](https://docs.astral.sh/uv/) package manager. Follow the [official installation guide](https://docs.astral.sh/uv/getting-started/installation/), or run:
+After that you will be ready to code.
 
-```
-# Linux and macOS
-curl -LsSf https://astral.sh/uv/install.sh | sh
+## Commands
 
-# Windows
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
+| Command | What it does |
+| --- | --- |
+| `mise run test` | Runs the tests in watch mode |
+| `mise run test:ci` | Runs the tests once |
+| `mise run check` | Checks format, lint rules and types without changing anything |
+| `mise run fix` | Fixes format and lint issues automatically |
+| `mise run all` | Runs `fix` and then the tests once |
+| `mise run ci` | Runs `check` and then the tests once (the same checks as GitHub Actions) |
 
-You don't need to install Python: uv downloads the right version for you.
+## Editor
 
-## Step 3. Install dependencies
+Install the recommended extensions (VS Code suggests them when you open the project). The Testing panel lets you run and debug tests from the editor, and **Run Tests with Coverage** shows which lines they cover.
 
-```
-uv sync
-```
+## Conventions
 
-## Step 4. Run the tests
-
-```
-uv run pytest
-```
-
-While doing the kata, you can keep the tests running in the background. They run again every time you save a file:
-
-```
-uv run ptw .
-```
-
-You can also use the test runner in your IDE. In VS Code, use **Run Tests with Coverage** in the Testing panel to see which lines your tests cover.
-
-## Code quality checks
-
-These checks also run on every push and pull request:
-
-```
-uv run ruff format   # format the code
-uv run ruff check    # lint
-uv run mypy          # type check
-```
+- Code lives in `src/kata/` and tests in `tests/`, in files named `test_*.py`.
+- Tests use [pytest](https://docs.pytest.org/). Use `@pytest.mark.parametrize` to check several examples with the same test.
+- Linting and formatting use [Ruff](https://docs.astral.sh/ruff/), and type checking uses [mypy](https://mypy.readthedocs.io/) in strict mode. A `pre-commit` hook (Lefthook) fixes and formats the Python files you commit.

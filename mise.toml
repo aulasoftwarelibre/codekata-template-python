@@ -1,0 +1,32 @@
+[tools]
+uv = "0.13"
+lefthook = "2"
+
+[tasks.setup]
+description = "Install dependencies and the pre-commit hook"
+run = ["uv sync", "lefthook install"]
+
+[tasks.test]
+description = "Run the tests in watch mode"
+run = "uv run ptw . --now --clear"
+raw = true
+
+[tasks."test:ci"]
+description = "Run the tests once"
+run = "uv run pytest"
+
+[tasks.check]
+description = "Check format, lint rules and types without changing anything"
+run = ["uv run ruff format --check", "uv run ruff check", "uv run mypy"]
+
+[tasks.fix]
+description = "Fix format and lint issues automatically"
+run = ["uv run ruff check --fix", "uv run ruff format"]
+
+[tasks.all]
+description = "Run fix and then the tests once"
+run = [{ task = "fix" }, { task = "test:ci" }]
+
+[tasks.ci]
+description = "Run check and then the tests once"
+run = [{ task = "check" }, { task = "test:ci" }]
